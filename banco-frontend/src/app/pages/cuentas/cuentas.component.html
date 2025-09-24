@@ -1,0 +1,80 @@
+<h2>Gestión de Cuentas</h2>
+
+<form [formGroup]="form" (ngSubmit)="editingId ? guardarEdicion() : crearCuenta()">
+  <table>
+    <tr>
+      <td><label>Número de Cuenta:</label></td>
+      <td><input formControlName="numeroCuenta" /></td>
+    </tr>
+    <tr>
+      <td><label>Tipo:</label></td>
+      <td>
+        <select formControlName="tipo">
+          <option value="">-- Seleccione --</option>
+          <option value="Ahorro">Ahorro</option>
+          <option value="Corriente">Corriente</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td><label>Saldo Inicial:</label></td>
+      <td><input type="number" formControlName="saldoInicial" /></td>
+    </tr>
+    <tr>
+      <td><label>Estado:</label></td>
+      <td><input type="checkbox" formControlName="estado" /></td>
+    </tr>
+    <tr>
+      <td><label>Cliente:</label></td>
+      <td>
+        <select formControlName="clienteId">
+          <option value="">-- Seleccione Cliente --</option>
+          <option *ngFor="let c of clientes" [value]="c.clienteId">
+            {{ c.persona.nombre }} ({{ c.persona.identificacion }})
+          </option>
+        </select>
+      </td>
+    </tr>
+  </table>
+
+  <!-- 🔹 Botón condicional -->
+  <button type="submit" *ngIf="!editingId">Crear Cuenta</button>
+  <button type="submit" *ngIf="editingId">Guardar Cambios</button>
+  <button type="button" *ngIf="editingId" (click)="editingId = null; form.reset({ saldoInicial: 0, estado: true })">
+    Cancelar
+  </button>
+</form>
+
+<hr />
+
+<h2>Cuentas registradas</h2>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Número Cuenta</th>
+      <th>Tipo</th>
+      <th>Saldo Inicial</th>
+      <th>Estado</th>
+      <th>Cliente ID</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of cuentas">
+      <td>{{ c.numeroCuenta }}</td>
+      <td>{{ c.tipo }}</td>
+      <td>{{ c.saldoInicial }}</td>
+      <td>{{ c.estado ? 'Activo' : 'Inactivo' }}</td>
+      <td>{{ c.clienteId }}</td>
+      <td>
+        <button type="button" (click)="editarCuenta(c)">Editar</button>
+        <button type="button" (click)="eliminarCuenta(c.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Toasts flotantes -->
+<div *ngFor="let t of toasts" class="toast" [ngClass]="t.type">
+  {{ t.message }}
+</div>

@@ -1,0 +1,42 @@
+<h2>Generar Reporte</h2>
+
+<form (ngSubmit)="consultar()" [formGroup]="form" style="display:grid; gap:10px; max-width:500px;">
+  <label>Cliente ID: <input formControlName="clienteId" /></label>
+  <label>Desde: <input type="date" formControlName="desdeUtc" /></label>
+  <label>Hasta: <input type="date" formControlName="hastaUtc" /></label>
+
+  <button type="submit">Consultar</button>
+  <button type="button" (click)="descargarPdf()">Descargar PDF</button>
+</form>
+
+<div *ngIf="error" style="color:red; margin-top:12px;">
+  Error: {{ error | json }}
+</div>
+
+<div *ngIf="reporte" style="margin-top:20px;">
+  <h3>Reporte de {{ reporte.cliente }}</h3>
+  <p>Desde: {{ reporte.desdeUtc | date:'yyyy-MM-dd' }} — Hasta: {{ reporte.hastaUtc | date:'yyyy-MM-dd' }}</p>
+
+  <table class="reporte">
+    <thead>
+      <tr>
+        <th>Número Cuenta</th>
+        <th>Tipo</th>
+        <th>Saldo Inicial</th>
+        <th>Total Créditos</th>
+        <th>Total Débitos</th>
+        <th>Saldo Disponible</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of reporte.cuentas">
+        <td>{{ c.numeroCuenta }}</td>
+        <td>{{ c.tipo }}</td>
+        <td>{{ c.saldoInicial }}</td>
+        <td>{{ c.totalCreditos }}</td>
+        <td>{{ c.totalDebitos }}</td>
+        <td>{{ c.saldoDisponible }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

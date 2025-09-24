@@ -1,0 +1,98 @@
+<h2>{{ editandoId ? 'Editar Cliente' : 'Registrar Cliente' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="crearCliente()">
+  <table>
+    <tr formGroupName="persona">
+      <td><label>Nombre:</label></td>
+      <td><input formControlName="nombre" /></td>
+    </tr>
+    <tr formGroupName="persona">
+      <td><label>Género:</label></td>
+      <td>
+        <select formControlName="genero">
+          <option value="">-- Seleccione --</option>
+          <option value="F">Femenino</option>
+          <option value="M">Masculino</option>
+        </select>
+      </td>
+    </tr>
+    <tr formGroupName="persona">
+      <td><label>Edad:</label></td>
+      <td><input type="number" formControlName="edad" /></td>
+    </tr>
+    <tr formGroupName="persona">
+      <td><label>Identificación:</label></td>
+      <td><input formControlName="identificacion" /></td>
+    </tr>
+    <tr formGroupName="persona">
+      <td><label>Dirección:</label></td>
+      <td><input formControlName="direccion" /></td>
+    </tr>
+    <tr formGroupName="persona">
+      <td><label>Teléfono:</label></td>
+      <td><input formControlName="telefono" /></td>
+    </tr>
+    <tr>
+      <td><label>Cliente ID:</label></td>
+      <td><input formControlName="clienteId" /></td>
+    </tr>
+    <tr>
+      <td><label>Contraseña:</label></td>
+      <td><input type="password" formControlName="contrasena" /></td>
+    </tr>
+    <tr>
+      <td><label>Estado:</label></td>
+      <td>
+        <select formControlName="estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+
+  <button type="submit">{{ editandoId ? 'Actualizar Cliente' : 'Crear Cliente' }}</button>
+  <button type="button" (click)="form.reset(); editandoId = undefined">Cancelar</button>
+</form>
+
+<!-- Toast flotante -->
+<div *ngIf="toastMessage" class="toast" [ngClass]="toastType">
+  {{ toastMessage }}
+</div>
+
+<hr />
+
+<h2>Lista de Clientes</h2>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Cliente ID</th>
+      <th>Nombre</th>
+      <th>Género</th>
+      <th>Edad</th>
+      <th>Identificación</th>
+      <th>Dirección</th>
+      <th>Teléfono</th>
+      <th>Contraseña</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of clientes">
+      <td>{{ c.clienteId }}</td>
+      <td>{{ c.persona.nombre }}</td>
+      <td>{{ c.persona.genero }}</td>
+      <td>{{ c.persona.edad }}</td>
+      <td>{{ c.persona.identificacion }}</td>
+      <td>{{ c.persona.direccion }}</td>
+      <td>{{ c.persona.telefono }}</td>
+      <td>****</td>
+      <td>{{ c.estado ? 'Activo' : 'Inactivo' }}</td>
+      <td>
+        <button (click)="editarCliente(c)">Editar</button>
+        <button (click)="eliminarCliente(c.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

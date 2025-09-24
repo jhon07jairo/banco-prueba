@@ -1,0 +1,62 @@
+<h2>Registrar Movimiento</h2>
+
+<form [formGroup]="form" (ngSubmit)="registrarMovimiento()">
+  <table>
+    <tr>
+      <td><label>Número de Cuenta:</label></td>
+      <td><input formControlName="numeroCuenta" /></td>
+    </tr>
+    <tr>
+      <td><label>Tipo de Movimiento:</label></td>
+      <td>
+        <select formControlName="tipoMovimiento">
+          <option value="">-- Seleccione --</option>
+          <option value="Deposito">Depósito</option>
+          <option value="Retiro">Retiro</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td><label>Valor:</label></td>
+      <td><input type="number" formControlName="valor" /></td>
+    </tr>
+    <tr>
+      <td><label>Fecha (opcional):</label></td>
+      <td><input type="datetime-local" formControlName="fechaUtc" /></td>
+    </tr>
+  </table>
+
+  <button type="submit">Registrar Movimiento</button>
+</form>
+
+<hr />
+
+<h2>Movimientos registrados</h2>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Número Cuenta</th>
+      <th>Tipo</th>
+      <th>Valor</th>
+      <th>Saldo Disponible</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of movimientos">
+      <td>{{ m.fecha | date:'short' }}</td>
+      <td>{{ m.numeroCuenta }}</td>
+      <td>{{ m.tipoMovimiento }}</td>
+      <td>{{ m.valor }}</td>
+      <td>{{ m.saldoDisponible }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Toasts flotantes -->
+<div class="toast-container">
+  <div *ngFor="let t of toasts" class="toast" [ngClass]="t.type">
+    {{ t.message }}
+  </div>
+</div>
+

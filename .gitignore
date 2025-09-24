@@ -1,0 +1,31 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+*.vs
+*.dbmdl
+*.bak
+*.log
+
+# EF Core Migrations snapshots (opcional)
+Migrations/
+
+# ---- Angular ----
+banco-frontend/node_modules/
+banco-frontend/dist/
+banco-frontend/.angular/
+banco-frontend/package-lock.json
+
+# ---- Logs & OS ----
+*.log
+*.DS_Store
+Thumbs.db
+
+# ---- Visual Studio ----
+.vscode/
+.idea/
+
+# ---- Docker ----
+*.pid
+*.seed
